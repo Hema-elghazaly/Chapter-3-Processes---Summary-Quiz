@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems - Chapter 3 Summary & Quiz</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #2c3e50, #4a6491);
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        border-radius: 0 0 10px 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab-btn {
+        color: rgb(255, 106, 0);
+        font-weight: bold;
+        padding: 12px 25px;
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab-btn.active {
+        border-bottom: 3px solid #3498db;
+        color: #3498db;
+        font-weight: bold;
+      }
+
+      .tab-btn:hover {
+        background-color: #f0f0f0;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eee;
+      }
+
+      h3 {
+        color: #3498db;
+        margin: 25px 0 15px;
+      }
+
+      .summary-section {
+        margin-bottom: 30px;
+      }
+
+      .summary-section ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      .summary-section li {
+        margin-bottom: 8px;
+      }
+
+      .code-block {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        padding: 15px;
+        margin: 15px 0;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+
+      .highlight {
+        background-color: #fff9e6;
+        padding: 15px;
+        border-left: 4px solid #f1c40f;
+        margin: 15px 0;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .quiz-container {
+        counter-reset: question;
+      }
+
+      .question {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+
+      .question::before {
+        counter-increment: question;
+        content: "Q" counter(question) ": ";
+        font-weight: bold;
+        color: #3498db;
+      }
+
+      .options {
+        margin: 15px 0;
+      }
+
+      .option {
+        display: block;
+        margin: 10px 0;
+        padding: 10px 15px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .option:hover {
+        background: #e9ecef;
+      }
+
+      .option.selected {
+        background: #d1ecf1;
+        border-color: #bee5eb;
+      }
+
+      .option.correct {
+        background: #d4edda;
+        border-color: #c3e6cb;
+      }
+
+      .option.incorrect {
+        background: #f8d7da;
+        border-color: #f5c6cb;
+      }
+
+      .feedback {
+        padding: 10px 15px;
+        margin-top: 10px;
+        border-radius: 4px;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: #d4edda;
+        color: #155724;
+        display: block;
+      }
+
+      .feedback.incorrect {
+        background: #f8d7da;
+        color: #721c24;
+        display: block;
+      }
+
+      .correct-answer {
+        font-weight: bold;
+        margin-top: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+      }
+
+      button {
+        padding: 12px 25px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #2980b9;
+      }
+
+      button:disabled {
+        background: #bdc3c7;
+        cursor: not-allowed;
+      }
+
+      .results {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-top: 30px;
+        display: none;
+      }
+
+      .score {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin: 20px 0;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background: #3498db;
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding: 20px;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .tab-btn {
+          padding: 10px 15px;
+          font-size: 1rem;
+        }
+
+        .tab-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Operating Systems</h1>
+        <p class="subtitle">Chapter 3: Processes - Summary & Quiz</p>
+                <p style="color: #f1c40f; font-weight: bold;">Eng \ Ebrahim Elghazaly </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="summary">
+          Chapter Summary
+        </button>
+        <button class="tab-btn" data-tab="quiz">50-Question Quiz</button>
+      </div>
+
+      <div id="summary" class="tab-content active">
+        <h2>Chapter 3: Processes</h2>
+
+        <div class="summary-section">
+          <h3>Process Concept</h3>
+          <p>A process is a program in execution. Key components include:</p>
+          <ul>
+            <li><strong>Text section</strong> - Program code</li>
+            <li><strong>Program counter</strong> - Current activity</li>
+            <li>
+              <strong>Stack</strong> - Temporary data (function parameters,
+              return addresses, local variables)
+            </li>
+            <li><strong>Data section</strong> - Global variables</li>
+            <li><strong>Heap</strong> - Dynamically allocated memory</li>
+          </ul>
+          <p>
+            <strong>Program vs Process:</strong> A program is a passive entity
+            stored on disk, while a process is an active entity loaded into
+            memory.
+          </p>
+        </div>
+
+        <div class="summary-section">
+          <h3>Process State</h3>
+          <p>As a process executes, it changes state:</p>
+          <ul>
+            <li><strong>New</strong> - Process being created</li>
+            <li>
+              <strong>Ready</strong> - Waiting to be assigned to a processor
+            </li>
+            <li><strong>Running</strong> - Instructions being executed</li>
+            <li><strong>Waiting</strong> - Waiting for some event to occur</li>
+            <li><strong>Terminated</strong> - Finished execution</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Process Control Block (PCB)</h3>
+          <p>The PCB contains information associated with each process:</p>
+          <ul>
+            <li>Process state</li>
+            <li>Program counter</li>
+            <li>CPU registers</li>
+            <li>CPU scheduling information</li>
+            <li>Memory-management information</li>
+            <li>Accounting information</li>
+            <li>I/O status information</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Process Scheduling</h3>
+          <p>The process scheduler selects processes for execution:</p>
+          <ul>
+            <li>
+              <strong>Ready queue</strong> - Processes ready and waiting to
+              execute
+            </li>
+            <li>
+              <strong>Wait queues</strong> - Processes waiting for events (I/O)
+            </li>
+            <li>
+              <strong>Context switch</strong> - Saving state of old process and
+              loading state of new process
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Operations on Processes</h3>
+          <p>Process creation and termination:</p>
+          <ul>
+            <li>
+              <strong>Process creation</strong> - Parent processes create
+              children processes
+            </li>
+            <li><strong>UNIX examples</strong>: fork(), exec(), wait()</li>
+            <li><strong>Process termination</strong> - exit() system call</li>
+            <li>
+              <strong>Zombie process</strong> - Terminated but parent hasn't
+              invoked wait()
+            </li>
+            <li>
+              <strong>Orphan process</strong> - Parent terminated without
+              invoking wait()
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Interprocess Communication (IPC)</h3>
+          <p>Processes communicate through:</p>
+          <ul>
+            <li>
+              <strong>Shared Memory</strong> - Processes read/write to shared
+              memory region
+            </li>
+            <li>
+              <strong>Message Passing</strong> - Processes exchange messages
+            </li>
+          </ul>
+          <p>
+            <strong>Producer-Consumer Problem</strong> - Classic paradigm for
+            cooperating processes
+          </p>
+        </div>
+
+        <div class="summary-section">
+          <h3>Shared Memory IPC</h3>
+          <p>Processes share a common memory area:</p>
+          <ul>
+            <li>Communication controlled by user processes</li>
+            <li>Requires synchronization mechanisms</li>
+            <li>Bounded-buffer and unbounded-buffer variations</li>
+            <li>Race conditions can occur without proper synchronization</li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Message Passing IPC</h3>
+          <p>Processes communicate by exchanging messages:</p>
+          <ul>
+            <li>
+              <strong>Direct communication</strong> - Processes name each other
+              explicitly
+            </li>
+            <li>
+              <strong>Indirect communication</strong> - Use mailboxes/ports
+            </li>
+            <li>
+              <strong>Synchronization</strong> - Blocking (synchronous) vs
+              non-blocking (asynchronous)
+            </li>
+            <li>
+              <strong>Buffering</strong> - Zero capacity, bounded capacity,
+              unbounded capacity
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Examples of IPC Systems</h3>
+          <ul>
+            <li><strong>POSIX Shared Memory</strong> - shm_open(), mmap()</li>
+            <li>
+              <strong>Mach</strong> - Message-based, even system calls are
+              messages
+            </li>
+            <li>
+              <strong>Windows</strong> - Advanced Local Procedure Call (LPC)
+            </li>
+            <li>
+              <strong>Pipes</strong> - Ordinary pipes (parent-child) and named
+              pipes
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-section">
+          <h3>Client-Server Communication</h3>
+          <ul>
+            <li>
+              <strong>Sockets</strong> - Endpoints for communication (IP address
+              + port)
+            </li>
+            <li>
+              <strong>Remote Procedure Calls (RPC)</strong> - Abstract procedure
+              calls over network
+            </li>
+            <li>
+              <strong>Stubs</strong> - Client-side proxies for server procedures
+            </li>
+          </ul>
+        </div>
+
+        <div class="highlight">
+          <p>
+            <strong>Key Takeaway:</strong> Processes are fundamental units of
+            work in operating systems, with complex lifecycle management,
+            scheduling, and communication mechanisms. Understanding process
+            concepts is essential for system programming and design.
+          </p>
+        </div>
+      </div>
+
+      <div id="quiz" class="tab-content">
+        <h2>Chapter 3 Quiz - 50 Questions</h2>
+        <p>
+          Test your knowledge of Chapter 3 concepts. Select the best answer for
+          each question.
+        </p>
+
+        <div class="quiz-container" id="quizContainer">
+          <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" disabled>Previous</button>
+          <button id="nextBtn">Next</button>
+        </div>
+
+        <div class="results" id="results">
+          <h2>Quiz Results</h2>
+          <div class="score" id="score">0/50</div>
+          <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+          </div>
+          <p id="resultMessage"></p>
+          <button id="restartBtn">Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>Operating Systems - Chapter 3 Summary & Quiz</p>
+                <p style="color: #0011fd; font-weight: bold;">Eng \ Ebrahim Elghazaly </p>
+      </div>
+    </footer>
+
+    <script>
+      // Tab functionality
+      document.querySelectorAll(".tab-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from all tabs and contents
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked tab and corresponding content
+          button.classList.add("active");
+          document.getElementById(button.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Quiz data for Chapter 3
+      const quizData = [
+        {
+          question: "What is a process in an operating system?",
+          options: [
+            "A hardware component",
+            "A program in execution",
+            "A user interface element",
+            "A network protocol",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which component of a process contains the program code?",
+          options: ["Stack", "Data section", "Text section", "Heap"],
+          correct: 2,
+        },
+        {
+          question:
+            "What is the main difference between a program and a process?",
+          options: [
+            "A program is active, a process is passive",
+            "A program is stored on disk, a process is loaded in memory",
+            "A program uses more memory than a process",
+            "A program can create multiple processes, but not vice versa",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "Which process state indicates that a process is waiting to be assigned to a processor?",
+          options: ["New", "Ready", "Running", "Waiting"],
+          correct: 1,
+        },
+        {
+          question:
+            "What information is stored in a Process Control Block (PCB)?",
+          options: [
+            "Only the program code",
+            "Only the process state",
+            "Complete process state information",
+            "Only memory management information",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What occurs during a context switch?",
+          options: [
+            "The process changes its program code",
+            "The CPU switches from one process to another",
+            "The process moves from ready to running state",
+            "The process creates a child process",
+          ],
+          correct: 1,
+        },
+        {
+          question: "In UNIX, which system call creates a new process?",
+          options: ["exec()", "wait()", "fork()", "exit()"],
+          correct: 2,
+        },
+        {
+          question:
+            "What happens when a process executes the exit() system call?",
+          options: [
+            "It creates a child process",
+            "It requests termination and deallocation of resources",
+            "It switches to another process",
+            "It enters a waiting state",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is a zombie process?",
+          options: [
+            "A process that consumes excessive resources",
+            "A process that has terminated but its parent hasn't invoked wait()",
+            "A process that is stuck in an infinite loop",
+            "A process with no parent",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is an orphan process?",
+          options: [
+            "A process that creates many children",
+            "A process that has terminated but its parent hasn't invoked wait()",
+            "A process whose parent has terminated without invoking wait()",
+            "A process that cannot create children",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "What are the two main models of Interprocess Communication (IPC)?",
+          options: [
+            "Sockets and Pipes",
+            "Shared Memory and Message Passing",
+            "Direct and Indirect Communication",
+            "Synchronous and Asynchronous",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "In the producer-consumer problem, what does the producer do?",
+          options: [
+            "Consumes information produced by the consumer",
+            "Produces information that is consumed by the consumer",
+            "Controls the communication channel",
+            "Synchronizes the consumer",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is a race condition?",
+          options: [
+            "When processes run at different speeds",
+            "When multiple processes access and manipulate shared data concurrently",
+            "When a process finishes before another",
+            "When processes compete for CPU time",
+          ],
+          correct: 1,
+        },
+        {
+          question: "In message passing, what is direct communication?",
+          options: [
+            "Processes communicate through a shared mailbox",
+            "Processes must name each other explicitly",
+            "Processes communicate through the operating system only",
+            "Processes communicate through hardware channels",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What are mailboxes or ports used for in IPC?",
+          options: [
+            "Direct communication between processes",
+            "Storing process control blocks",
+            "Indirect communication between processes",
+            "Managing process states",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is blocking send in message passing?",
+          options: [
+            "The sender continues immediately after sending",
+            "The sender is blocked until the message is received",
+            "The message is stored in a buffer",
+            "The receiver is blocked until a message arrives",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does zero capacity mean in message buffering?",
+          options: [
+            "No messages can be sent",
+            "No messages are queued on a link",
+            "Messages are stored indefinitely",
+            "Only one message can be stored",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which IPC system uses shm_open() and mmap() functions?",
+          options: ["Mach", "Windows LPC", "POSIX Shared Memory", "Java RMI"],
+          correct: 2,
+        },
+        {
+          question: "In Mach, how are system calls implemented?",
+          options: [
+            "Through shared memory",
+            "As messages",
+            "Through direct function calls",
+            "Through hardware interrupts",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main characteristic of ordinary pipes?",
+          options: [
+            "They allow bidirectional communication",
+            "They require a parent-child relationship",
+            "They can be used over a network",
+            "Multiple processes can use them simultaneously",
+          ],
+          correct: 1,
+        },
+        {
+          question: "How are named pipes different from ordinary pipes?",
+          options: [
+            "They are slower",
+            "They require a parent-child relationship",
+            "They allow bidirectional communication",
+            "They can only be used by two processes",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is a socket in network communication?",
+          options: [
+            "A physical network connector",
+            "An endpoint for communication (IP address + port)",
+            "A type of process",
+            "A message queue",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the purpose of stubs in Remote Procedure Calls (RPC)?",
+          options: [
+            "To block malicious calls",
+            "To act as client-side proxies for server procedures",
+            "To store procedure results",
+            "To manage network connections",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What problem does RPC aim to solve?",
+          options: [
+            "Local process communication",
+            "Abstracting procedure calls between processes on networked systems",
+            "Improving single-process performance",
+            "Reducing memory usage",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "In Chrome's multiprocess architecture, what is the role of the renderer process?",
+          options: [
+            "Manages user interface",
+            "Renders web pages",
+            "Handles plug-ins",
+            "Manages disk I/O",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main advantage of shared memory IPC?",
+          options: [
+            "No need for synchronization",
+            "Faster communication once established",
+            "Works over networks",
+            "Built-in security",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main disadvantage of message passing IPC?",
+          options: [
+            "Requires more system calls",
+            "Slower than shared memory",
+            "More complex to implement",
+            "All of the above",
+          ],
+          correct: 3,
+        },
+        {
+          question: "In process scheduling, what is the ready queue?",
+          options: [
+            "Processes waiting for I/O",
+            "Processes ready and waiting to execute",
+            "Processes that have terminated",
+            "Processes being created",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is time-sharing in process scheduling?",
+          options: [
+            "Processes are allocated fixed time slots",
+            "Processes run until completion",
+            "Only one process runs at a time",
+            "Processes are scheduled based on priority only",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the purpose of the wait() system call?",
+          options: [
+            "To create a new process",
+            "To load a new program",
+            "To wait for a child process to terminate",
+            "To terminate a process",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "In Android, which process type has the highest importance?",
+          options: [
+            "Background process",
+            "Service process",
+            "Visible process",
+            "Foreground process",
+          ],
+          correct: 3,
+        },
+        {
+          question: "What is a thread in the context of processes?",
+          options: [
+            "A separate process",
+            "A unit of execution within a process",
+            "A type of IPC",
+            "A process state",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main benefit of multithreading?",
+          options: [
+            "Increased security",
+            "Reduced memory usage",
+            "Improved responsiveness and resource sharing",
+            "Simpler programming model",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "In the bounded-buffer problem, what happens when the buffer is full?",
+          options: [
+            "The producer continues producing",
+            "The producer must wait",
+            "The consumer stops consuming",
+            "The buffer overwrites old data",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the critical section problem?",
+          options: [
+            "When processes cannot access shared resources",
+            "When multiple processes access shared data concurrently",
+            "When a process cannot enter its critical section",
+            "When processes compete for I/O devices",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is process synchronization?",
+          options: [
+            "Making all processes run at the same speed",
+            "Coordinating the execution of multiple processes",
+            "Ensuring processes use the same system clock",
+            "Making processes start at the same time",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is a semaphore?",
+          options: [
+            "A process state",
+            "A synchronization tool",
+            "A type of process",
+            "A message queue",
+          ],
+          correct: 1,
+        },
+        {
+          question: "In message passing, what is a rendezvous?",
+          options: [
+            "When both sender and receiver are blocking",
+            "When messages are lost",
+            "When communication is indirect",
+            "When multiple processes share a mailbox",
+          ],
+          correct: 0,
+        },
+        {
+          question: "What is the main purpose of pipes in UNIX?",
+          options: [
+            "Interprocess communication",
+            "File management",
+            "Process creation",
+            "Memory management",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In client-server systems, what is the typical role of the server?",
+          options: [
+            "Initiate requests",
+            "Provide services to clients",
+            "Control client processes",
+            "Manage network hardware",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is marshalling in RPC?",
+          options: [
+            "Packaging parameters for transmission",
+            "Executing the remote procedure",
+            "Managing network connections",
+            "Authenticating users",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "What problem does XDR (External Data Representation) solve in RPC?",
+          options: [
+            "Network security",
+            "Data representation across different architectures",
+            "Procedure naming",
+            "Connection management",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "In process creation, what are the resource sharing options?",
+          options: [
+            "Parent and child share all resources",
+            "Child shares subset of parent's resources",
+            "Parent and child share no resources",
+            "All of the above",
+          ],
+          correct: 3,
+        },
+        {
+          question: "What is cascading termination?",
+          options: [
+            "When a process terminates all its children",
+            "When multiple processes terminate simultaneously",
+            "When the OS terminates all processes",
+            "When a child terminates its parent",
+          ],
+          correct: 0,
+        },
+        {
+          question:
+            "In mobile systems, how does Android handle background processes?",
+          options: [
+            "They are always terminated",
+            "They can run services that continue even if suspended",
+            "They have the same priority as foreground processes",
+            "They are not allowed",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What is the main purpose of the program counter in a process?",
+          options: [
+            "Count the number of instructions executed",
+            "Track the process priority",
+            "Indicate the next instruction to execute",
+            "Manage memory allocation",
+          ],
+          correct: 2,
+        },
+        {
+          question: "What is the heap in a process memory layout?",
+          options: [
+            "Stores global variables",
+            "Stores program code",
+            "Dynamically allocated memory during runtime",
+            "Stores temporary function data",
+          ],
+          correct: 2,
+        },
+        {
+          question:
+            "In process states, what does the 'waiting' state indicate?",
+          options: [
+            "Waiting for CPU allocation",
+            "Waiting for some event (like I/O)",
+            "Waiting for process creation",
+            "Waiting for termination",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main goal of process scheduling?",
+          options: [
+            "Maximize CPU use and quickly switch processes",
+            "Minimize memory usage",
+            "Maximize process creation",
+            "Minimize I/O operations",
+          ],
+          correct: 0,
+        },
+      ];
+
+      // Quiz functionality
+      let currentQuestion = 0;
+      let userAnswers = new Array(quizData.length).fill(null);
+      let quizSubmitted = false;
+
+      // Initialize quiz
+      function initializeQuiz() {
+        const quizContainer = document.getElementById("quizContainer");
+        quizContainer.innerHTML = "";
+
+        quizData.forEach((questionData, index) => {
+          const questionElement = document.createElement("div");
+          questionElement.className = "question";
+          questionElement.innerHTML = `
+                    ${questionData.question}
+                    <div class="options">
+                        ${questionData.options
+                          .map(
+                            (option, optIndex) => `
+                            <div class="option" data-index="${optIndex}">
+                                ${option}
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                    <div class="feedback"></div>
+                `;
+          quizContainer.appendChild(questionElement);
+        });
+
+        // Add event listeners to options
+        document.querySelectorAll(".option").forEach((option) => {
+          option.addEventListener("click", function () {
+            if (quizSubmitted) return;
+
+            const questionIndex = Array.from(
+              this.closest(".question").parentNode.children
+            ).indexOf(this.closest(".question"));
+            const optionIndex = parseInt(this.dataset.index);
+
+            // Clear previous selection for this question
+            const options = this.parentNode.querySelectorAll(".option");
+            options.forEach((opt) => opt.classList.remove("selected"));
+
+            // Select current option
+            this.classList.add("selected");
+
+            // Store user's answer
+            userAnswers[questionIndex] = optionIndex;
+
+            // Show immediate feedback
+            showImmediateFeedback(questionIndex);
+
+            // Update navigation buttons
+            updateNavigation();
+          });
+        });
+
+        // Show first question
+        showQuestion(0);
+        updateNavigation();
+      }
+
+      // Show specific question
+      function showQuestion(index) {
+        const questions = document.querySelectorAll(".question");
+        questions.forEach((question, i) => {
+          question.style.display = i === index ? "block" : "none";
+        });
+
+        // Update current question indicator
+        currentQuestion = index;
+
+        // Update navigation buttons
+        updateNavigation();
+
+        // Show feedback if quiz is submitted
+        if (quizSubmitted) {
+          showFeedback(index);
+        }
+      }
+
+      // Show immediate feedback for a question
+      function showImmediateFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+        const correctIndex = quizData[index].correct;
+        const userAnswer = userAnswers[index];
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        options[correctIndex].classList.add("correct");
+
+        if (userAnswer !== null && userAnswer !== correctIndex) {
+          options[userAnswer].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswer === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Update navigation buttons
+      function updateNavigation() {
+        document.getElementById("prevBtn").disabled = currentQuestion === 0;
+        document.getElementById("nextBtn").textContent =
+          currentQuestion === quizData.length - 1 ? "Submit" : "Next";
+      }
+
+      // Show feedback for a question (for submitted quiz)
+      function showFeedback(index) {
+        const questionElement = document.querySelectorAll(".question")[index];
+        const options = questionElement.querySelectorAll(".option");
+        const feedback = questionElement.querySelector(".feedback");
+
+        // Clear previous styling
+        options.forEach((option) => {
+          option.classList.remove("correct", "incorrect");
+        });
+
+        // Apply correct/incorrect styling
+        const correctIndex = quizData[index].correct;
+        options[correctIndex].classList.add("correct");
+
+        if (
+          userAnswers[index] !== null &&
+          userAnswers[index] !== correctIndex
+        ) {
+          options[userAnswers[index]].classList.add("incorrect");
+        }
+
+        // Show feedback message
+        if (userAnswers[index] === correctIndex) {
+          feedback.textContent = "Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.innerHTML = `Incorrect. <span class="correct-answer">Correct answer: ${quizData[index].options[correctIndex]}</span>`;
+          feedback.className = "feedback incorrect";
+        }
+      }
+
+      // Calculate and display results
+      function showResults() {
+        const correctAnswers = userAnswers.reduce((count, answer, index) => {
+          return count + (answer === quizData[index].correct ? 1 : 0);
+        }, 0);
+
+        const scoreElement = document.getElementById("score");
+        const progressElement = document.getElementById("progress");
+        const resultMessage = document.getElementById("resultMessage");
+
+        scoreElement.textContent = `${correctAnswers}/${quizData.length}`;
+        progressElement.style.width = `${
+          (correctAnswers / quizData.length) * 100
+        }%`;
+
+        let message = "";
+        if (correctAnswers === quizData.length) {
+          message = "Perfect! You have mastered Chapter 3 concepts.";
+        } else if (correctAnswers >= quizData.length * 0.8) {
+          message = "Excellent! You have a strong understanding of Chapter 3.";
+        } else if (correctAnswers >= quizData.length * 0.6) {
+          message =
+            "Good job! You have a solid foundation but could review some concepts.";
+        } else {
+          message = "Keep studying! Review the chapter summary and try again.";
+        }
+
+        resultMessage.textContent = message;
+        document.getElementById("results").style.display = "block";
+      }
+
+      // Event listeners for navigation
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (currentQuestion > 0) {
+          showQuestion(currentQuestion - 1);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (currentQuestion < quizData.length - 1) {
+          showQuestion(currentQuestion + 1);
+        } else {
+          // Submit quiz
+          quizSubmitted = true;
+
+          // Show feedback for all questions
+          for (let i = 0; i < quizData.length; i++) {
+            showFeedback(i);
+          }
+
+          // Show all questions
+          document.querySelectorAll(".question").forEach((question) => {
+            question.style.display = "block";
+          });
+
+          // Hide navigation buttons
+          document.querySelector(".controls").style.display = "none";
+
+          // Show results
+          showResults();
+        }
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        // Reset quiz state
+        currentQuestion = 0;
+        userAnswers = new Array(quizData.length).fill(null);
+        quizSubmitted = false;
+
+        // Hide results
+        document.getElementById("results").style.display = "none";
+
+        // Show navigation buttons
+        document.querySelector(".controls").style.display = "flex";
+
+        // Reinitialize quiz
+        initializeQuiz();
+      });
+
+      // Initialize the quiz when the page loads
+      initializeQuiz();
+    </script>
+  </body>
+</html>
